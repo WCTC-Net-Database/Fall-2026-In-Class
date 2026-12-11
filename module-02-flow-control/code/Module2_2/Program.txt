@@ -1,0 +1,112 @@
+// =============================================================================
+// Module 2 — Thursday night live demo
+// Theme: same as Module2_1 (color / pet / season)
+//
+// We'll walk this file top to bottom. Three sections:
+//   SECTION A — P1 recap (the code we wrote Tuesday)
+//   SECTION B — P2 adds input validation
+//   SECTION C — P3 adds restart / exit
+//
+// The teaching move: show how one new piece of flow control is added at
+// each phase. P1 was switch expressions. P2 adds `while` loops. P3 wraps
+// the whole thing in `do/while`.
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// SECTION C — P3: wrap everything in a do/while so the user can run again.
+//
+// Variables declared INSIDE this do-block get a fresh copy every iteration,
+// so "resetting stored values" happens automatically from scope. No manual
+// `input1 = ""` needed.
+// -----------------------------------------------------------------------------
+string runAgain;
+
+do
+{
+    // -------------------------------------------------------------------------
+    // SECTION A — P1 recap: three questions, switch expressions, one output
+    // -------------------------------------------------------------------------
+    var input1 = AskQuestion("Do you like blue or red?");
+    // SECTION B — P2: validate until the answer is one of the allowed values.
+    // Note the `.ToLower()` normalization so "Blue", "BLUE", "blue" all pass.
+    while (input1.ToLower() != "blue" && input1.ToLower() != "red")
+    {
+        Console.WriteLine("Please enter blue or red.");
+        input1 = AskQuestion("Do you like blue or red?");
+    }
+
+    var input2 = AskQuestion("Do you like cats or dogs?");
+    while (input2.ToLower() != "cats" && input2.ToLower() != "dogs")
+    {
+        Console.WriteLine("Please enter cats or dogs.");
+        input2 = AskQuestion("Do you like cats or dogs?");
+    }
+
+    var input3 = AskQuestion("Do you like summer or winter?");
+    while (input3.ToLower() != "summer" && input3.ToLower() != "winter")
+    {
+        Console.WriteLine("Please enter summer or winter.");
+        input3 = AskQuestion("Do you like summer or winter?");
+    }
+
+    // P1 switch expressions — now safe because validation guarantees the match.
+    // We can drop the `_ =>` fallback since invalid input can't reach here.
+    var input1answer = input1.ToLower() switch
+    {
+        "blue" => "You like blue!",
+        "red" => "You like red!",
+        _ => "Unexpected input."
+    };
+
+    var input2answer = input2.ToLower() switch
+    {
+        "cats" => "You like cats!",
+        "dogs" => "You like dogs!",
+        _ => "Unexpected input."
+    };
+
+    var input3answer = input3.ToLower() switch
+    {
+        "summer" => "You like summer!",
+        "winter" => "You like winter!",
+        _ => "Unexpected input."
+    };
+
+    Console.WriteLine(input1answer);
+    Console.WriteLine(input2answer);
+    Console.WriteLine(input3answer);
+
+    // -------------------------------------------------------------------------
+    // SECTION C continued — P3: ask whether to run again, validate THAT answer
+    // too (same pattern as P2 above).
+    // -------------------------------------------------------------------------
+    Console.WriteLine();
+    Console.Write("Would you like to go again? (yes/no): ");
+    runAgain = (Console.ReadLine() ?? "").ToLower();
+
+    while (runAgain != "yes" && runAgain != "no")
+    {
+        Console.WriteLine("Please enter yes or no.");
+        Console.Write("Would you like to go again? (yes/no): ");
+        runAgain = (Console.ReadLine() ?? "").ToLower();
+    }
+
+    Console.WriteLine();
+
+} while (runAgain == "yes");
+
+Console.WriteLine("Thanks for playing. Goodbye!");
+
+
+// =============================================================================
+// Helper method — unchanged from Module2_1
+// =============================================================================
+string AskQuestion(string question)
+{
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine(question);
+    Console.ResetColor();
+
+    return Console.ReadLine() ?? "";
+}

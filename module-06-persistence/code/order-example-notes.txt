@@ -1,0 +1,23 @@
+public int Id;
+public string Name;
+public string Email;
+public Order[] Orders;
+
+public class Order
+{
+   public string OrderId;
+   public DateTime Date;
+   public Item[] Items;
+}
+
+public class Item
+{
+   public string Product;
+   public int Price;
+}
+
+Data Operation - CRUD
+Create
+Read
+Update
+Delete

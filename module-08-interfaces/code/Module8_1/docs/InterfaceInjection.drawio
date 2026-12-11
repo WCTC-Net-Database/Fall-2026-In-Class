@@ -1,0 +1,52 @@
+<mxfile host="Electron">
+  <diagram name="Interface Injection" id="Mod8-Injection">
+    <mxGraphModel dx="1422" dy="757" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Interface Injection: who decides, who receives, who uses" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;MAIN&lt;/b&gt;&lt;div&gt;&lt;i&gt;(composition root)&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;&amp;nbsp; IBookRepository repo&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp; = new JsonBookRepository();&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;&amp;nbsp; var app = new LibraryApp(repo);&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;&amp;nbsp; app.Run();&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="260" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="libapp" value="&lt;b&gt;LibraryApp&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;- readonly IBookRepository _repo&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ LibraryApp(IBookRepository repo)&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ Run()&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;never calls &quot;new&quot; on a repository&lt;/i&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=center;" vertex="1" parent="1">
+          <mxGeometry x="550" y="100" width="280" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="irepo" value="&lt;b&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;IBookRepository&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ Save(List&amp;lt;Book&amp;gt; books)&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ Load() : List&amp;lt;Book&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;" vertex="1" parent="1">
+          <mxGeometry x="570" y="370" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="json" value="&lt;b&gt;JsonBookRepository&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;- _path = &quot;Files/library.json&quot;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ Save() → JsonFileHelper&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ Load() ← JsonFileHelper&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;" vertex="1" parent="1">
+          <mxGeometry x="380" y="600" width="240" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" value="&lt;b&gt;FakeSqlBookRepository&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ Save() → prints [SQL]&lt;/div&gt;&lt;div style=&quot;text-align: left&quot;&gt;+ Load() → returns 2 fakes&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;stands in for a real DB&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;or a unit test&lt;/i&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;" vertex="1" parent="1">
+          <mxGeometry x="760" y="600" width="240" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="injects" value="&lt;b&gt;injects&lt;/b&gt;&lt;div&gt;&lt;i&gt;(passes repo through constructor)&lt;/i&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#000000;fontSize=12;fontStyle=0;" edge="1" parent="1" source="main" target="libapp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uses" value="&lt;b&gt;uses&lt;/b&gt;&lt;div&gt;&lt;i&gt;through _repo&lt;/i&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#82b366;fontSize=12;" edge="1" parent="1" source="libapp" target="irepo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="picks" value="&lt;b&gt;picks ONE&lt;/b&gt;&lt;div&gt;&lt;i&gt;flip to swap&lt;/i&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#6c8ebf;fontSize=12;fontStyle=0;dashed=0;" edge="1" parent="1" source="main" target="json">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="orthis" value="&lt;i&gt;or this one&lt;/i&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=1;strokeColor=#A0A0A0;dashed=1;dashPattern=4 4;fontSize=11;fontColor=#808080;" edge="1" parent="1" source="main" target="sql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="implJson" value="implements" style="endArrow=block;endFill=0;endSize=12;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeWidth=1.5;strokeColor=#d6b656;fontSize=11;fontStyle=2;dashed=1;" edge="1" parent="1" source="json" target="irepo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="implSql" value="implements" style="endArrow=block;endFill=0;endSize=12;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;strokeWidth=1.5;strokeColor=#d6b656;fontSize=11;fontStyle=2;dashed=1;" edge="1" parent="1" source="sql" target="irepo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" value="&lt;b&gt;Key idea:&lt;/b&gt; MAIN is the ONE place that chooses.&lt;div&gt;LibraryApp just receives and uses.&lt;/div&gt;&lt;div&gt;Flip one line in MAIN and the whole backend swaps.&lt;/div&gt;" style="text;html=1;strokeColor=#6c8ebf;fillColor=#f5f8fd;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="370" width="360" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="&lt;b&gt;Testing payoff:&lt;/b&gt; MAIN picks JsonBookRepository in production.&lt;div&gt;A unit test picks FakeSqlBookRepository instead.&lt;/div&gt;&lt;div&gt;Same LibraryApp, same interface, different supplied repo.&lt;/div&gt;" style="text;html=1;strokeColor=#d6b656;fillColor=#fffbe6;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="500" width="360" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

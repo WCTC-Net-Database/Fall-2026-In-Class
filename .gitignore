@@ -1,0 +1,33 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.docstates
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local runtime state (per-session game data)
+**/Files/savegame.json
+
+# Instructor prep notes — not for student-facing repo
+notes.md
+module-*/notes.md
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/

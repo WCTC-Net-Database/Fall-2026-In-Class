@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Recursion",
+    "author": "Blake Crouch",
+    "publisher": "Unknown",
+    "pages": 329,
+    "year": 2020,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Dark Matter",
+    "author": "Blake Crouch",
+    "publisher": "Unknown",
+    "pages": 342,
+    "year": 2016,
+    "isCheckedOut": false
+  },
+  {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "publisher": "Unknown",
+    "pages": 180,
+    "year": 1925,
+    "isCheckedOut": false
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "publisher": "Unknown",
+    "pages": 281,
+    "year": 1960,
+    "isCheckedOut": false
+  },
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "publisher": "Unknown",
+    "pages": 328,
+    "year": 1949,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "publisher": "Unknown",
+    "pages": 279,
+    "year": 1813,
+    "isCheckedOut": false
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "author": "J.D. Salinger",
+    "publisher": "Unknown",
+    "pages": 214,
+    "year": 1951,
+    "isCheckedOut": false
+  },
+  {
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "publisher": "Unknown",
+    "pages": 310,
+    "year": 1937,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "publisher": "Unknown",
+    "pages": 194,
+    "year": 1953,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "publisher": "Unknown",
+    "pages": 476,
+    "year": 2021,
+    "isCheckedOut": false
+  },
+  {
+    "title": "The Martian",
+    "author": "Andy Weir",
+    "publisher": "Unknown",
+    "pages": 369,
+    "year": 2011,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "publisher": "Unknown",
+    "pages": 311,
+    "year": 1932,
+    "isCheckedOut": false
+  },
+  {
+    "title": "The Lord of the Rings",
+    "author": "J.R.R. Tolkien",
+    "publisher": "Unknown",
+    "pages": 1178,
+    "year": 1954,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "publisher": "Unknown",
+    "pages": 280,
+    "year": 1818,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Animal Farm",
+    "author": "George Orwell",
+    "publisher": "Unknown",
+    "pages": 112,
+    "year": 1945,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "publisher": "Unknown",
+    "pages": 412,
+    "year": 1965,
+    "isCheckedOut": false
+  },
+  {
+    "title": "The Road",
+    "author": "Cormac McCarthy",
+    "publisher": "Unknown",
+    "pages": 287,
+    "year": 2006,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Ender\u0027s Game",
+    "author": "Orson Scott Card",
+    "publisher": "Unknown",
+    "pages": 324,
+    "year": 1985,
+    "isCheckedOut": false
+  },
+  {
+    "title": "Jane Eyre",
+    "author": "Charlotte Bront\u00EB",
+    "publisher": "Unknown",
+    "pages": 507,
+    "year": 1847,
+    "isCheckedOut": false
+  },
+  {
+    "title": "My Live-Demo Book",
+    "author": "Mark",
+    "publisher": "Unknown",
+    "pages": 150,
+    "year": 2026,
+    "isCheckedOut": false
+  },
+  {
+    "title": "My Second Live-Demo Book",
+    "author": "Mark",
+    "publisher": "Unknown",
+    "pages": 200,
+    "year": 2026,
+    "isCheckedOut": false
+  }
+]

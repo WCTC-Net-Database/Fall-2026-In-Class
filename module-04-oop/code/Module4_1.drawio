@@ -1,0 +1,52 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="S3Z1QqT5KQxCxqfn7g9o">
+    <mxGraphModel dx="871" dy="449" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FSsgiFXKq2up-19M-nms-2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Laptop&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ brand: string = Lenovo&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ model: string = ABC&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ bios_version: int = 456&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ on(): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ off(): bool&amp;nbsp;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="160" x="90" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-3" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Laptop&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ brand: string = Asus&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ model: string = XYZ&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ bios_version: int = 123&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ on(): bool&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ off(): bool&amp;nbsp;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="130" width="160" x="280" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-7" edge="1" parent="1" source="FSsgiFXKq2up-19M-nms-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="FSsgiFXKq2up-19M-nms-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-8" edge="1" parent="1" source="FSsgiFXKq2up-19M-nms-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="FSsgiFXKq2up-19M-nms-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="class Laptop" vertex="1">
+          <mxGeometry height="60" width="120" x="230" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="object Lenova" vertex="1">
+          <mxGeometry height="60" width="120" x="440" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="object Asus" vertex="1">
+          <mxGeometry height="60" width="120" x="440" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-10" edge="1" parent="1" source="FSsgiFXKq2up-19M-nms-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.027;entryY=0.512;entryDx=0;entryDy=0;entryPerimeter=0;" target="FSsgiFXKq2up-19M-nms-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Laptop&lt;/b&gt;&lt;div&gt;- brand: string&lt;/div&gt;&lt;div&gt;- on(): bool&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="140" x="50" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="class Laptop" vertex="1">
+          <mxGeometry height="230" width="230" x="700" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="int pages" vertex="1">
+          <mxGeometry height="30" width="360" x="570" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;var pages =&amp;nbsp;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="480" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;color: rgb(255, 0, 0);&quot;&gt;var lenovo =&amp;nbsp;&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="610" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FSsgiFXKq2up-19M-nms-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a20025;fontColor=#ffffff;strokeColor=#6F0000;" value="" vertex="1">
+          <mxGeometry height="10" width="30" x="710" y="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

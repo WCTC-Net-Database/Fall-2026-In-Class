@@ -1,0 +1,242 @@
+// =============================================================================
+// Module 3 — Thursday night live demo (continues from Tuesday)
+// Topic: Collections — the three we didn't get to, plus setups for Phases 2 & 3
+//
+// Tuesday (Module3_1) covered:
+//   SECTION A — array and List (recap)
+//   SECTION B — Dictionary
+//
+// Tonight (Module3_2) picks up where we left off:
+//   SECTION C — HashSet: only unique values
+//   SECTION D — Queue: first in, first out (FIFO)
+//   SECTION E — Stack: last in, first out (LIFO) — the "undo" shape
+//   SECTION F — Phase 2 setup: operations on a collection (sort/filter/categorize/search)
+//   SECTION G — Phase 3 setup: two related sets of data
+//
+// Pacing: C/D/E should feel familiar (same shape as Dictionary — add, look, iterate).
+// F and G are bridges to your Phase 2 and Phase 3 assignments.
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// SECTION C — HashSet: only unique values
+//
+// Question for the class: "A website wants to know how many DIFFERENT
+// people visited today, not how many visits total. How do we do that?"
+// A HashSet silently refuses duplicates — you can add 'alice' ten times
+// and the set still just has 'alice' once.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section C: HashSet ===");
+
+HashSet<string> uniqueVisitors = new HashSet<string>();
+uniqueVisitors.Add("alice");
+uniqueVisitors.Add("bob");
+uniqueVisitors.Add("alice");    // ignored — already there
+uniqueVisitors.Add("carol");
+uniqueVisitors.Add("bob");      // ignored — already there
+
+Console.WriteLine($"Unique visitors today: {uniqueVisitors.Count}");
+Console.WriteLine($"Visitors: {string.Join(", ", uniqueVisitors)}");
+Console.WriteLine($"Did Bob visit? {uniqueVisitors.Contains("bob")}");
+Console.WriteLine($"Did Dave visit? {uniqueVisitors.Contains("dave")}");
+
+Console.WriteLine();
+
+
+// -----------------------------------------------------------------------------
+// SECTION D — Queue: first in, first out (FIFO)
+//
+// Question for the class: "You walk into a coffee shop. Who gets served
+// next — the person who just walked in, or the person who's been in line
+// the longest?" That's a Queue.
+//
+// Add with Enqueue, remove with Dequeue. You don't use an index — the
+// collection decides who's next based on the order you added them.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section D: Queue ===");
+
+Queue<string> coffeeOrders = new Queue<string>();
+coffeeOrders.Enqueue("Latte for Alice");
+coffeeOrders.Enqueue("Americano for Bob");
+coffeeOrders.Enqueue("Mocha for Carol");
+
+Console.WriteLine($"Orders waiting: {coffeeOrders.Count}");
+
+while (coffeeOrders.Count > 0)
+{
+    string next = coffeeOrders.Dequeue();
+    Console.WriteLine($"Now preparing: {next}");
+}
+
+Console.WriteLine($"Orders waiting: {coffeeOrders.Count}");
+
+Console.WriteLine();
+
+
+// -----------------------------------------------------------------------------
+// SECTION E — Stack: last in, first out (LIFO)
+//
+// Question for the class: "You hit Ctrl+Z. What gets undone — the first
+// thing you did today, or the MOST RECENT thing?" Most recent. That's a
+// Stack.
+//
+// Add with Push, remove with Pop. Same shape as Queue but the OTHER end.
+// Peek lets you look at the top without removing it.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section E: Stack ===");
+
+Stack<string> actionHistory = new Stack<string>();
+actionHistory.Push("Typed 'Hello'");
+actionHistory.Push("Changed font to bold");
+actionHistory.Push("Inserted image");
+
+Console.WriteLine($"Actions in history: {actionHistory.Count}");
+Console.WriteLine($"Most recent (peek): {actionHistory.Peek()}");
+Console.WriteLine($"Actions in history (peek doesn't remove): {actionHistory.Count}");
+
+Console.WriteLine($"Undo: {actionHistory.Pop()}");
+Console.WriteLine($"Undo: {actionHistory.Pop()}");
+Console.WriteLine($"Still in history: {actionHistory.Peek()}");
+
+Console.WriteLine();
+
+
+// =============================================================================
+// PHASE 2 BRIDGE
+// Phase 2 asks: "Expand your program by implementing at least one new feature
+// involving the collection data. Your feature should meaningfully process,
+// organize, search, modify, or categorize the stored values."
+//
+// Those five verbs — PROCESS, ORGANIZE, SEARCH, MODIFY, CATEGORIZE — map to
+// different collection operations. The next section shows one example of
+// each so you have options for your Phase 2 feature.
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// SECTION F — Phase 2 setup: operations on a collection
+//
+// Shared data for this section: a list of exam grades.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section F: Phase 2 operations ===");
+
+List<int> grades = [88, 72, 94, 61, 85, 77, 100, 65, 82];
+
+Console.WriteLine($"Starting grades: {string.Join(", ", grades)}");
+Console.WriteLine();
+
+// --- ORGANIZE: sort the collection (ascending by default) ---
+List<int> sortedGrades = new List<int>(grades);  // copy so we don't change the original
+sortedGrades.Sort();
+Console.WriteLine($"Organize (sorted): {string.Join(", ", sortedGrades)}");
+
+// --- PROCESS: calculate aggregates beyond just .Sum() ---
+Console.WriteLine($"Process: average = {grades.Average():F1}, highest = {grades.Max()}, lowest = {grades.Min()}");
+
+// --- SEARCH: does this grade exist? What position? ---
+int targetGrade = 94;
+if (grades.Contains(targetGrade))
+    Console.WriteLine($"Search: grade {targetGrade} found at position {grades.IndexOf(targetGrade)}");
+else
+    Console.WriteLine($"Search: grade {targetGrade} not found");
+
+// --- CATEGORIZE: split into passing / failing using a loop ---
+List<int> passing = new List<int>();
+List<int> failing = new List<int>();
+foreach (int grade in grades)
+{
+    if (grade >= 70)
+        passing.Add(grade);
+    else
+        failing.Add(grade);
+}
+Console.WriteLine($"Categorize: {passing.Count} passing, {failing.Count} failing");
+Console.WriteLine($"  Passing: {string.Join(", ", passing)}");
+Console.WriteLine($"  Failing: {string.Join(", ", failing)}");
+
+// --- MODIFY: add a 5-point curve to every grade ---
+List<int> curved = new List<int>();
+foreach (int grade in grades)
+    curved.Add(grade + 5);
+Console.WriteLine($"Modify (+5 curve): {string.Join(", ", curved)}");
+
+Console.WriteLine();
+Console.WriteLine("Phase 2 note: you only need ONE of these. Pick the one that");
+Console.WriteLine("fits your theme. Keep Phase 1's original features working.");
+Console.WriteLine();
+
+
+// =============================================================================
+// PHASE 3 BRIDGE
+// Phase 3 asks: "Expand your program so it works with two related sets of
+// data. The program should show a meaningful relationship between two sets
+// of data."
+//
+// Three natural shapes for "two related sets" — pick the one that fits
+// your data best.
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// SECTION G — Phase 3 setup: two related sets of data
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section G: Phase 3 two related sets ===");
+
+// --- Shape 1: Dictionary — the key IS the relationship ---
+// Use this when every item in set A has exactly ONE match in set B.
+Console.WriteLine("Shape 1: Dictionary (student -> grade)");
+Dictionary<string, int> studentGrades = new()
+{
+    ["Alice"] = 88,
+    ["Bob"] = 72,
+    ["Carol"] = 94,
+    ["Dave"] = 61
+};
+foreach (var entry in studentGrades)
+    Console.WriteLine($"  {entry.Key}: {entry.Value}");
+Console.WriteLine($"  Alice's grade: {studentGrades["Alice"]}");
+Console.WriteLine();
+
+// --- Shape 2: List of tuples — group fields that belong together ---
+// Use this when each "record" has more than one piece of info beyond the key.
+Console.WriteLine("Shape 2: List of tuples (name, grade, letter)");
+List<(string Name, int Grade, char Letter)> students =
+[
+    ("Alice", 88, 'B'),
+    ("Bob", 72, 'C'),
+    ("Carol", 94, 'A'),
+    ("Dave", 61, 'D')
+];
+foreach (var s in students)
+    Console.WriteLine($"  {s.Name}: {s.Grade} ({s.Letter})");
+Console.WriteLine();
+
+// --- Shape 3: Two parallel lists — same index links them ---
+// Use this when you want to sort/process one and have the other move with it.
+// Watch out: if the two lists drift out of sync, the "relationship" breaks.
+Console.WriteLine("Shape 3: Two parallel lists (names[i] matches scores[i])");
+string[] names = ["Alice", "Bob", "Carol", "Dave"];
+int[] scores = [88, 72, 94, 61];
+for (int i = 0; i < names.Length; i++)
+    Console.WriteLine($"  {names[i]}: {scores[i]}");
+Console.WriteLine();
+
+// --- Showing a MEANINGFUL relationship ---
+// Rubric says "meaningful relationship." Just printing both sets isn't enough —
+// the program should DO something that uses both. Examples:
+//   - Find the student with the highest grade
+//   - Count students above the class average
+//   - Show which students passed
+
+Console.WriteLine("Meaningful relationship: who scored above the class average?");
+double classAverage = scores.Average();
+Console.WriteLine($"  Class average: {classAverage:F1}");
+for (int i = 0; i < names.Length; i++)
+{
+    if (scores[i] > classAverage)
+        Console.WriteLine($"  {names[i]} ({scores[i]}) is above average");
+}
+
+Console.WriteLine();
+Console.WriteLine("Phase 3 note: the two sets must RELATE. Use one to look up or");
+Console.WriteLine("qualify the other — don't just print two unrelated collections.");

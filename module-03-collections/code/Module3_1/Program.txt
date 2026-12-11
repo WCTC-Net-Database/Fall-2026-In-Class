@@ -1,0 +1,181 @@
+// =============================================================================
+// Module 3 — Tuesday night live demo
+// Topic: Collections beyond arrays and lists
+//
+// We'll walk this file top to bottom. Six sections:
+//   SECTION A — recap: array and List (where we already are)
+//   SECTION B — Dictionary: access by name, not position
+//   SECTION C — HashSet: only unique values
+//   SECTION D — Queue: first in, first out (FIFO)
+//   SECTION E — Stack: last in, first out (LIFO) — the "undo" shape
+//   SECTION F — compare-and-pick: which collection fits which job?
+//
+// Each new collection type introduces ONE new idea. Don't rush — let the
+// students connect each to something they already know (menu, line at the
+// coffee shop, Ctrl+Z).
+// =============================================================================
+
+
+// -----------------------------------------------------------------------------
+// SECTION A — Recap: array and List
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section A: Array and List (recap) ===");
+
+int[] scores = [88, 94, 100, 79, 65];
+Console.WriteLine($"Array — first score: {scores[0]}");
+Console.WriteLine($"Array — average: {scores.Average()}");
+
+List<string> shoppingList = ["milk", "eggs", "bread"];
+shoppingList.Add("butter");
+Console.WriteLine($"List — items: {string.Join(", ", shoppingList)}");
+Console.WriteLine($"List — count: {shoppingList.Count}");
+
+// Both arrays and lists are indexed by POSITION. scores[0] is "the first score,"
+// shoppingList[1] is "the second item." Position is the access key.
+// That's fine when position has meaning — but what if it doesn't?
+
+Console.WriteLine();
+
+
+// -----------------------------------------------------------------------------
+// SECTION B — Dictionary: look up by name, not by position
+//
+// Question for the class: "If you wanted to look up the price of a burger
+// on a menu, would you want to remember what POSITION it's at?"
+// No — you'd want to ask for it by name. That's a Dictionary.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section B: Dictionary ===");
+
+Dictionary<string, decimal> menuPrices = new()
+{
+    ["Burger"] = 8.99m,
+    ["Fries"] = 3.49m,
+    ["Soda"] = 2.25m,
+    ["Shake"] = 4.50m
+};
+
+// Look up by KEY (the name), not by POSITION
+Console.WriteLine($"A burger costs {menuPrices["Burger"]:C}");
+
+// Safe lookup — check if the key exists first
+if (menuPrices.ContainsKey("Pizza"))
+    Console.WriteLine($"Pizza: {menuPrices["Pizza"]:C}");
+else
+    Console.WriteLine("Pizza is not on the menu.");
+
+// Iterate — each entry is a KeyValuePair
+Console.WriteLine("Full menu:");
+foreach (var item in menuPrices)
+    Console.WriteLine($"  {item.Key}: {item.Value:C}");
+
+Console.WriteLine();
+
+
+// -----------------------------------------------------------------------------
+// SECTION C — HashSet: only unique values
+//
+// Question for the class: "A website wants to know how many DIFFERENT
+// people visited today, not how many visits total. How do we do that?"
+// A HashSet silently refuses duplicates — you can add 'alice' ten times
+// and the set still just has 'alice' once.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section C: HashSet ===");
+
+HashSet<string> uniqueVisitors = new HashSet<string>();
+uniqueVisitors.Add("alice");
+uniqueVisitors.Add("bob");
+uniqueVisitors.Add("alice");    // ignored — already there
+uniqueVisitors.Add("carol");
+uniqueVisitors.Add("bob");      // ignored — already there
+
+Console.WriteLine($"Unique visitors today: {uniqueVisitors.Count}");
+Console.WriteLine($"Visitors: {string.Join(", ", uniqueVisitors)}");
+Console.WriteLine($"Did Bob visit? {uniqueVisitors.Contains("bob")}");
+Console.WriteLine($"Did Dave visit? {uniqueVisitors.Contains("dave")}");
+
+Console.WriteLine();
+
+
+// -----------------------------------------------------------------------------
+// SECTION D — Queue: first in, first out (FIFO)
+//
+// Question for the class: "You walk into a coffee shop. Who gets served
+// next — the person who just walked in, or the person who's been in line
+// the longest?" That's a Queue.
+//
+// Add with Enqueue, remove with Dequeue. You don't use an index — the
+// collection decides who's next based on the order you added them.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section D: Queue ===");
+
+Queue<string> coffeeOrders = new Queue<string>();
+coffeeOrders.Enqueue("Latte for Alice");
+coffeeOrders.Enqueue("Americano for Bob");
+coffeeOrders.Enqueue("Mocha for Carol");
+
+Console.WriteLine($"Orders waiting: {coffeeOrders.Count}");
+
+while (coffeeOrders.Count > 0)
+{
+    string next = coffeeOrders.Dequeue();
+    Console.WriteLine($"Now preparing: {next}");
+}
+
+Console.WriteLine($"Orders waiting: {coffeeOrders.Count}");
+
+Console.WriteLine();
+
+
+// -----------------------------------------------------------------------------
+// SECTION E — Stack: last in, first out (LIFO)
+//
+// Question for the class: "You hit Ctrl+Z. What gets undone — the first
+// thing you did today, or the MOST RECENT thing?" Most recent. That's a
+// Stack.
+//
+// Add with Push, remove with Pop. Same shape as Queue but the OTHER end.
+// Peek lets you look at the top without removing it.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section E: Stack ===");
+
+Stack<string> actionHistory = new Stack<string>();
+actionHistory.Push("Typed 'Hello'");
+actionHistory.Push("Changed font to bold");
+actionHistory.Push("Inserted image");
+
+Console.WriteLine($"Actions in history: {actionHistory.Count}");
+Console.WriteLine($"Most recent (peek): {actionHistory.Peek()}");
+Console.WriteLine($"Actions in history (peek doesn't remove): {actionHistory.Count}");
+
+Console.WriteLine($"Undo: {actionHistory.Pop()}");
+Console.WriteLine($"Undo: {actionHistory.Pop()}");
+Console.WriteLine($"Still in history: {actionHistory.Peek()}");
+
+Console.WriteLine();
+
+
+// -----------------------------------------------------------------------------
+// SECTION F — Compare and pick
+//
+// For each scenario below, which collection fits best? Have the class
+// call out their answer BEFORE uncommenting the hint line.
+// -----------------------------------------------------------------------------
+Console.WriteLine("=== Section F: Which collection fits? ===");
+
+Console.WriteLine("1. Track every grade a student earned this semester.");
+// Console.WriteLine("   -> List<int> — order matters, duplicates allowed");
+
+Console.WriteLine("2. Store the capital of each country.");
+// Console.WriteLine("   -> Dictionary<string, string> — key is the country, value is the capital");
+
+Console.WriteLine("3. Count how many DIFFERENT words appear in an essay.");
+// Console.WriteLine("   -> HashSet<string> — duplicates don't count");
+
+Console.WriteLine("4. Process homework submissions in the order they came in.");
+// Console.WriteLine("   -> Queue<Submission> — first in, first out");
+
+Console.WriteLine("5. Browser back button history.");
+// Console.WriteLine("   -> Stack<string> — most recent page pops first");
+
+Console.WriteLine();
+Console.WriteLine("Ready for Module 3 Phase 1 — pick the collection that fits YOUR theme.");
